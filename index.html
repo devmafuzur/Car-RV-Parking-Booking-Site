@@ -1,0 +1,647 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="https://static.readdy.ai/static/e.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ParkEase - Long-Term Parking Solutions</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563eb',
+                        secondary: '#1e40af'
+                    },
+                    borderRadius: {
+                        'none': '0px',
+                        'sm': '4px',
+                        DEFAULT: '8px',
+                        'md': '12px',
+                        'lg': '16px',
+                        'xl': '20px',
+                        '2xl': '24px',
+                        '3xl': '32px',
+                        'full': '9999px',
+                        'button': '8px'
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+    <style>
+        :where([class^="ri-"])::before {
+            content: "\f3c2";
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <header class="bg-gray-900 shadow-sm border-b border-gray-200">
+        <div class="w-full px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-8">
+                    <div class="text-2xl font-['Arial'] text-white">Logo</div>
+                    <nav class="hidden md:flex space-x-8">
+                        <a href="#home" class="text-white hover:text-primary transition-colors">Home</a>
+                        <a href="#rates" class="text-white hover:text-primary transition-colors">Rates</a>
+                        <a href="#payment" class="text-white hover:text-primary transition-colors">Payment</a>
+                        <a href="#contact" class="text-white hover:text-primary transition-colors">Contact</a>
+                    </nav>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="text-white hover:text-primary transition-colors px-4 py-2 !rounded-button whitespace-nowrap">Login</button>
+                    <button class="bg-primary text-white px-6 py-2 !rounded-button hover:bg-secondary transition-colors whitespace-nowrap">Register</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="relative min-h-screen flex items-center justify-center" style="background-image: url('https://readdy.ai/api/search-image?query=modern%20parking%20facility%20with%20clean%20white%20background%2C%20spacious%20parking%20lot%20with%20organized%20parking%20spaces%2C%20professional%20lighting%2C%20contemporary%20architecture%2C%20minimalist%20design%2C%20soft%20natural%20lighting%2C%20high%20quality%20photography%2C%20commercial%20parking%20garage%20interior&width=1920&height=1080&seq=hero001&orientation=landscape'); background-size: cover; background-position: center;">
+            <div class="absolute inset-0 bg-white bg-opacity-80"></div>
+            <div class="relative z-10 w-full max-w-6xl mx-auto px-6 py-12">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div class="space-y-8">
+                        <div class="space-y-6">
+                            <h1 class="text-5xl font-bold text-gray-900 leading-tight">
+                                Secure Long-Term Parking for Cars & RVs
+                            </h1>
+                            <p class="text-xl text-gray-600 leading-relaxed">
+                                Reserve your parking space in minutes. Daily, weekly, and monthly rates available with real-time availability and instant confirmation.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-4">
+                            <button class="bg-primary text-white px-8 py-4 !rounded-button hover:bg-secondary transition-colors text-lg font-semibold whitespace-nowrap">
+                                Book Now
+                            </button>
+                            <button class="border-2 border-primary text-primary px-8 py-4 !rounded-button hover:bg-primary hover:text-white transition-colors text-lg font-semibold whitespace-nowrap">
+                                View Rates
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl shadow-xl p-8 border border-gray-100">
+                        <h2 class="text-2xl font-bold text-gray-900 mb-6">Quick Reservation</h2>
+                        
+                        <div class="space-y-6">
+                            <div class="flex gap-2 p-1 bg-gray-100 rounded-lg">
+                                <button id="standardBtn" class="flex-1 px-4 py-3 text-sm font-medium rounded-md bg-primary text-white transition-all">
+                                    Standard Parking
+                                </button>
+                                <button id="rvBtn" class="flex-1 px-4 py-3 text-sm font-medium rounded-md text-gray-600 hover:text-gray-900 transition-all">
+                                    RV Parking
+                                </button>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Entry Date</label>
+                                    <div class="relative">
+                                        <input type="date" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-sm">
+                                        <div class="absolute right-3 top-1/2 transform -translate-y-1/2 w-5 h-5 flex items-center justify-center">
+                                            <i class="ri-calendar-line text-gray-400"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Exit Date</label>
+                                    <div class="relative">
+                                        <input type="date" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-sm">
+                                        <div class="absolute right-3 top-1/2 transform -translate-y-1/2 w-5 h-5 flex items-center justify-center">
+                                            <i class="ri-calendar-line text-gray-400"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-gray-50 rounded-lg p-4">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-600">Duration</span>
+                                    <span class="font-semibold text-gray-900" id="duration">Select dates</span>
+                                </div>
+                                <div class="flex justify-between items-center mt-2">
+                                    <span class="text-sm text-gray-600">Estimated Total</span>
+                                    <span class="text-xl font-bold text-primary" id="total">$0.00</span>
+                                </div>
+                            </div>
+
+                            <button class="w-full bg-primary text-white py-4 !rounded-button hover:bg-secondary transition-colors font-semibold text-lg whitespace-nowrap">
+                                Check Availability
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="rates" class="py-16 bg-white">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">Choose Your Parking Space</h2>
+                    <p class="text-lg text-gray-600">Real-time availability with instant booking confirmation</p>
+                </div>
+
+                <div class="grid lg:grid-cols-3 gap-8">
+                    <div class="lg:col-span-2">
+                        <div class="bg-gray-50 rounded-2xl p-8 border border-gray-200">
+                            <div class="flex items-center justify-between mb-6">
+                                <h3 class="text-xl font-semibold text-gray-900">Parking Layout</h3>
+                                <div class="flex items-center space-x-4 text-sm">
+                                    <div class="flex items-center">
+                                        <div class="w-4 h-4 bg-green-500 rounded mr-2"></div>
+                                        <span class="text-gray-600">Available</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <div class="w-4 h-4 bg-red-500 rounded mr-2"></div>
+                                        <span class="text-gray-600">Occupied</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <div class="w-4 h-4 bg-blue-500 rounded mr-2"></div>
+                                        <span class="text-gray-600">Selected</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-8 gap-2" id="parkingGrid">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm">
+                            <h3 class="text-lg font-semibold text-gray-900 mb-4">Selected Space</h3>
+                            <div id="selectedSpace" class="text-gray-500">No space selected</div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm">
+                            <h3 class="text-lg font-semibold text-gray-900 mb-4">Pricing</h3>
+                            <div class="space-y-3">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Daily Rate</span>
+                                    <span class="font-semibold" id="dailyRate">$15.00</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Weekly Rate</span>
+                                    <span class="font-semibold" id="weeklyRate">$85.00</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Monthly Rate</span>
+                                    <span class="font-semibold" id="monthlyRate">$300.00</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="w-full bg-primary text-white py-3 !rounded-button hover:bg-secondary transition-colors font-semibold whitespace-nowrap" disabled id="continueBtn">
+                            Continue to Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="py-16 bg-gray-50">
+            <div class="max-w-4xl mx-auto px-6">
+                <div class="bg-white rounded-2xl shadow-xl p-8 border border-gray-100">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-8">Reservation Details</h2>
+
+                    <form class="space-y-8">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Vehicle Make</label>
+                                <input type="text" placeholder="e.g., Toyota" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Vehicle Model</label>
+                                <input type="text" placeholder="e.g., Camry" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">License Plate</label>
+                                <input type="text" placeholder="ABC-1234" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Vehicle Color</label>
+                                <input type="text" placeholder="e.g., Silver" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-sm">
+                            </div>
+                        </div>
+
+                        <div class="border-t border-gray-200 pt-8">
+                            <h3 class="text-lg font-semibold text-gray-900 mb-6">Contact Information</h3>
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                                    <input type="text" placeholder="John Smith" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
+                                    <input type="tel" placeholder="+1 (555) 123-4567" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-sm">
+                                </div>
+                                <div class="md:col-span-2">
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                                    <input type="email" placeholder="john@example.com" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-sm">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="border-t border-gray-200 pt-8">
+                            <div class="flex items-center space-x-3 mb-6">
+                                <div class="relative">
+                                    <input type="checkbox" id="createAccount" class="sr-only">
+                                    <div class="w-5 h-5 border-2 border-gray-300 rounded cursor-pointer flex items-center justify-center" onclick="toggleCheckbox('createAccount')">
+                                        <i class="ri-check-line text-white text-xs hidden"></i>
+                                    </div>
+                                </div>
+                                <label for="createAccount" class="text-sm text-gray-700 cursor-pointer">
+                                    Create an account to save vehicle details and view reservation history
+                                </label>
+                            </div>
+
+                            <div class="bg-blue-50 rounded-lg p-6 mb-6">
+                                <h3 class="text-lg font-semibold text-gray-900 mb-4">Reservation Summary</h3>
+                                <div class="space-y-2 text-sm">
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-600">Space:</span>
+                                        <span class="font-medium">A-15 (Standard)</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-600">Duration:</span>
+                                        <span class="font-medium">7 days</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-600">Rate:</span>
+                                        <span class="font-medium">$85.00 (Weekly)</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-600">Tax:</span>
+                                        <span class="font-medium">$6.80</span>
+                                    </div>
+                                    <div class="border-t border-blue-200 pt-2 flex justify-between">
+                                        <span class="font-semibold">Total:</span>
+                                        <span class="font-bold text-primary text-lg">$91.80</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-3 mb-6">
+                                <div class="relative mt-1">
+                                    <input type="checkbox" id="terms" class="sr-only">
+                                    <div class="w-5 h-5 border-2 border-gray-300 rounded cursor-pointer flex items-center justify-center" onclick="toggleCheckbox('terms')">
+                                        <i class="ri-check-line text-white text-xs hidden"></i>
+                                    </div>
+                                </div>
+                                <label for="terms" class="text-sm text-gray-700 cursor-pointer">
+                                    I agree to the <a href="#" class="text-primary hover:underline">Terms and Conditions</a> and <a href="#" class="text-primary hover:underline">Privacy Policy</a>
+                                </label>
+                            </div>
+
+                            <button type="submit" class="w-full bg-primary text-white py-4 !rounded-button hover:bg-secondary transition-colors font-semibold text-lg whitespace-nowrap">
+                                Proceed to Payment
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section id="payment" class="py-16 bg-white">
+            <div class="max-w-4xl mx-auto px-6">
+                <div class="bg-white rounded-2xl shadow-xl p-8 border border-gray-100">
+                    <div class="flex items-center space-x-3 mb-8">
+                        <div class="w-8 h-8 flex items-center justify-center">
+                            <i class="ri-shield-check-line text-green-500 text-xl"></i>
+                        </div>
+                        <h2 class="text-2xl font-bold text-gray-900">Secure Payment</h2>
+                    </div>
+
+                    <div class="grid lg:grid-cols-3 gap-8">
+                        <div class="lg:col-span-2 space-y-6">
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900 mb-4">Payment Method</h3>
+                                <div class="grid grid-cols-2 gap-4 mb-6">
+                                    <button class="p-4 border-2 border-primary bg-blue-50 rounded-lg flex items-center justify-center space-x-2">
+                                        <div class="w-6 h-6 flex items-center justify-center">
+                                            <i class="ri-bank-card-line text-primary"></i>
+                                        </div>
+                                        <span class="font-medium text-primary">Credit Card</span>
+                                    </button>
+                                    <button class="p-4 border border-gray-300 rounded-lg flex items-center justify-center space-x-2 hover:border-primary transition-colors">
+                                        <div class="w-6 h-6 flex items-center justify-center">
+                                            <i class="ri-paypal-line text-gray-600"></i>
+                                        </div>
+                                        <span class="font-medium text-gray-600">PayPal</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Card Number</label>
+                                    <input type="text" placeholder="1234 5678 9012 3456" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-sm">
+                                </div>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Expiry Date</label>
+                                        <input type="text" placeholder="MM/YY" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-sm">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">CVV</label>
+                                        <input type="text" placeholder="123" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-sm">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Cardholder Name</label>
+                                    <input type="text" placeholder="John Smith" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-sm">
+                                </div>
+                            </div>
+
+                            <div class="flex items-center space-x-2 text-sm text-gray-600">
+                                <div class="w-4 h-4 flex items-center justify-center">
+                                    <i class="ri-lock-line"></i>
+                                </div>
+                                <span>Your payment information is encrypted and secure</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-gray-50 rounded-xl p-6">
+                            <h3 class="text-lg font-semibold text-gray-900 mb-4">Order Summary</h3>
+                            <div class="space-y-3 text-sm mb-6">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Parking Space A-15</span>
+                                    <span class="font-medium">$85.00</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Tax (8%)</span>
+                                    <span class="font-medium">$6.80</span>
+                                </div>
+                                <div class="border-t border-gray-200 pt-3 flex justify-between">
+                                    <span class="font-semibold">Total</span>
+                                    <span class="font-bold text-primary text-lg">$91.80</span>
+                                </div>
+                            </div>
+
+                            <button class="w-full bg-primary text-white py-3 !rounded-button hover:bg-secondary transition-colors font-semibold whitespace-nowrap">
+                                Complete Payment
+                            </button>
+
+                            <div class="mt-4 flex items-center justify-center space-x-4 text-gray-400">
+                                <div class="w-8 h-8 flex items-center justify-center">
+                                    <i class="ri-visa-line"></i>
+                                </div>
+                                <div class="w-8 h-8 flex items-center justify-center">
+                                    <i class="ri-mastercard-line"></i>
+                                </div>
+                                <div class="w-8 h-8 flex items-center justify-center">
+                                    <i class="ri-paypal-line"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16 bg-gray-50">
+            <div class="max-w-4xl mx-auto px-6">
+                <div class="bg-white rounded-2xl shadow-xl p-8 border border-gray-100 text-center">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="ri-check-line text-green-500 text-2xl"></i>
+                    </div>
+                    
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">Booking Confirmed!</h2>
+                    <p class="text-lg text-gray-600 mb-8">Your parking space has been reserved successfully.</p>
+                    
+                    <div class="bg-gray-50 rounded-xl p-6 mb-8 text-left">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">Reservation Details</h3>
+                        <div class="grid md:grid-cols-2 gap-4 text-sm">
+                            <div>
+                                <span class="text-gray-600">Confirmation Number:</span>
+                                <span class="font-semibold ml-2">PE-2024-001847</span>
+                            </div>
+                            <div>
+                                <span class="text-gray-600">Parking Space:</span>
+                                <span class="font-semibold ml-2">A-15 (Standard)</span>
+                            </div>
+                            <div>
+                                <span class="text-gray-600">Check-in:</span>
+                                <span class="font-semibold ml-2">Dec 15, 2024 - 9:00 AM</span>
+                            </div>
+                            <div>
+                                <span class="text-gray-600">Check-out:</span>
+                                <span class="font-semibold ml-2">Dec 22, 2024 - 9:00 AM</span>
+                            </div>
+                            <div>
+                                <span class="text-gray-600">Vehicle:</span>
+                                <span class="font-semibold ml-2">Toyota Camry (ABC-1234)</span>
+                            </div>
+                            <div>
+                                <span class="text-gray-600">Total Paid:</span>
+                                <span class="font-semibold ml-2 text-primary">$91.80</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-wrap justify-center gap-4 mb-8">
+                        <button class="bg-primary text-white px-6 py-3 !rounded-button hover:bg-secondary transition-colors font-semibold whitespace-nowrap">
+                            <div class="w-5 h-5 flex items-center justify-center mr-2 inline-block">
+                                <i class="ri-mail-line"></i>
+                            </div>
+                            Email Receipt
+                        </button>
+                        <button class="border border-primary text-primary px-6 py-3 !rounded-button hover:bg-primary hover:text-white transition-colors font-semibold whitespace-nowrap">
+                            <div class="w-5 h-5 flex items-center justify-center mr-2 inline-block">
+                                <i class="ri-download-line"></i>
+                            </div>
+                            Download PDF
+                        </button>
+                        <button class="border border-gray-300 text-gray-700 px-6 py-3 !rounded-button hover:bg-gray-50 transition-colors font-semibold whitespace-nowrap">
+                            <div class="w-5 h-5 flex items-center justify-center mr-2 inline-block">
+                                <i class="ri-calendar-line"></i>
+                            </div>
+                            Add to Calendar
+                        </button>
+                    </div>
+                    
+                    <div class="text-sm text-gray-600">
+                        <p>A confirmation email has been sent to john@example.com</p>
+                        <p class="mt-2">Need help? Contact us at <a href="tel:+15551234567" class="text-primary hover:underline">+1 (555) 123-4567</a></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="text-2xl font-['Arial'] text-primary mb-4">LOGO</div>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Secure, convenient long-term parking solutions for cars and RVs with 24/7 access and competitive rates.
+                    </p>
+                </div>
+                <div>
+                    <h3 class="font-semibold mb-4">Services</h3>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Standard Parking</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">RV Parking</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Monthly Rates</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Security Features</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-semibold mb-4">Support</h3>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">FAQ</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Cancellation Policy</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-semibold mb-4">Contact</h3>
+                    <div class="space-y-2 text-sm text-gray-400">
+                        <p>123 Parking Way<br>Austin, TX 78701</p>
+                        <p>Phone: +1 (555) 123-4567</p>
+                        <p>Email: info@parkease.com</p>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-sm text-gray-400">
+                <p>&copy; 2024 ParkEase. All rights reserved.Designed By @devmafuzur</p>
+            </div>
+        </div>
+    </footer>
+
+    <script id="vehicleTypeToggle">
+        document.addEventListener('DOMContentLoaded', function() {
+            const standardBtn = document.getElementById('standardBtn');
+            const rvBtn = document.getElementById('rvBtn');
+            const dailyRate = document.getElementById('dailyRate');
+            const weeklyRate = document.getElementById('weeklyRate');
+            const monthlyRate = document.getElementById('monthlyRate');
+            
+            function updatePricing(isRV) {
+                if (isRV) {
+                    dailyRate.textContent = '$25.00';
+                    weeklyRate.textContent = '$150.00';
+                    monthlyRate.textContent = '$500.00';
+                } else {
+                    dailyRate.textContent = '$15.00';
+                    weeklyRate.textContent = '$85.00';
+                    monthlyRate.textContent = '$300.00';
+                }
+            }
+            
+            standardBtn.addEventListener('click', function() {
+                standardBtn.classList.add('bg-primary', 'text-white');
+                standardBtn.classList.remove('text-gray-600');
+                rvBtn.classList.remove('bg-primary', 'text-white');
+                rvBtn.classList.add('text-gray-600');
+                updatePricing(false);
+            });
+            
+            rvBtn.addEventListener('click', function() {
+                rvBtn.classList.add('bg-primary', 'text-white');
+                rvBtn.classList.remove('text-gray-600');
+                standardBtn.classList.remove('bg-primary', 'text-white');
+                standardBtn.classList.add('text-gray-600');
+                updatePricing(true);
+            });
+        });
+    </script>
+
+    <script id="parkingGrid">
+        document.addEventListener('DOMContentLoaded', function() {
+            const grid = document.getElementById('parkingGrid');
+            const selectedSpaceDiv = document.getElementById('selectedSpace');
+            const continueBtn = document.getElementById('continueBtn');
+            let selectedSpace = null;
+            
+            const spaces = [];
+            for (let row = 0; row < 8; row++) {
+                for (let col = 0; col < 8; col++) {
+                    const spaceId = String.fromCharCode(65 + row) + '-' + (col + 1);
+                    const isOccupied = Math.random() < 0.3;
+                    spaces.push({ id: spaceId, occupied: isOccupied });
+                }
+            }
+            
+            spaces.forEach(space => {
+                const spaceElement = document.createElement('div');
+                spaceElement.className = `aspect-square rounded cursor-pointer border-2 flex items-center justify-center text-xs font-medium transition-all ${
+                    space.occupied 
+                        ? 'bg-red-100 border-red-300 text-red-700 cursor-not-allowed' 
+                        : 'bg-green-100 border-green-300 text-green-700 hover:bg-green-200'
+                }`;
+                spaceElement.textContent = space.id;
+                
+                if (!space.occupied) {
+                    spaceElement.addEventListener('click', function() {
+                        if (selectedSpace) {
+                            selectedSpace.classList.remove('bg-blue-200', 'border-blue-500', 'text-blue-700');
+                            selectedSpace.classList.add('bg-green-100', 'border-green-300', 'text-green-700');
+                        }
+                        
+                        selectedSpace = spaceElement;
+                        spaceElement.classList.remove('bg-green-100', 'border-green-300', 'text-green-700');
+                        spaceElement.classList.add('bg-blue-200', 'border-blue-500', 'text-blue-700');
+                        
+                        selectedSpaceDiv.innerHTML = `
+                            <div class="space-y-2">
+                                <div class="font-semibold text-gray-900">${space.id}</div>
+                                <div class="text-sm text-gray-600">Standard Space</div>
+                                <div class="text-sm text-gray-600">Dimensions: 9' × 18'</div>
+                                <div class="text-sm text-green-600">✓ 24/7 Access</div>
+                                <div class="text-sm text-green-600">✓ Security Cameras</div>
+                            </div>
+                        `;
+                        
+                        continueBtn.disabled = false;
+                        continueBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                    });
+                }
+                
+                grid.appendChild(spaceElement);
+            });
+        });
+    </script>
+
+    <script id="checkboxToggle">
+        function toggleCheckbox(id) {
+            const checkbox = document.getElementById(id);
+            const icon = checkbox.nextElementSibling.querySelector('i');
+            
+            checkbox.checked = !checkbox.checked;
+            
+            if (checkbox.checked) {
+                checkbox.nextElementSibling.classList.add('bg-primary', 'border-primary');
+                checkbox.nextElementSibling.classList.remove('border-gray-300');
+                icon.classList.remove('hidden');
+            } else {
+                checkbox.nextElementSibling.classList.remove('bg-primary', 'border-primary');
+                checkbox.nextElementSibling.classList.add('border-gray-300');
+                icon.classList.add('hidden');
+            }
+        }
+    </script>
+<script>
+    !function (t, e) { var o, n, p, r; e.__SV || (window.posthog = e, e._i = [], e.init = function (i, s, a) { function g(t, e) { var o = e.split("."); 2 == o.length && (t = t[o[0]], e = o[1]), t[e] = function () { t.push([e].concat(Array.prototype.slice.call(arguments, 0))) } } (p = t.createElement("script")).type = "text/javascript", p.crossOrigin = "anonymous", p.async = !0, p.src = s.api_host.replace(".i.posthog.com", "-assets.i.posthog.com") + "/static/array.js", (r = t.getElementsByTagName("script")[0]).parentNode.insertBefore(p, r); var u = e; for (void 0 !== a ? u = e[a] = [] : a = "posthog", u.people = u.people || [], u.toString = function (t) { var e = "posthog"; return "posthog" !== a && (e += "." + a), t || (e += " (stub)"), e }, u.people.toString = function () { return u.toString(1) + ".people (stub)" }, o = "init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "), n = 0; n < o.length; n++)g(u, o[n]); e._i.push([i, s, a]) }, e.__SV = 1) }(document, window.posthog || []);
+    posthog.init('phc_t9tkQZJiyi2ps9zUYm8TDsL6qXo4YmZx0Ot5rBlAlEd', {
+        api_host: 'https://us.i.posthog.com',
+        autocapture: false,
+        capture_pageview: false,
+        capture_pageleave: false,
+        capture_performance: {
+            web_vitals: false,
+        },
+        rageclick: false,
+    })
+    window.shareKey = 'WfdsdxM7Orpq7GLzKMyH8g';
+    window.host = 'readdy.ai';
+</script>
+</body>
+</html>
